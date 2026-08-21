@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Placement Cell | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: studentSidebar('message')}"></div>
+
+    <div class="main" style="max-width:640px;">
+        <div class="page-head"><h1>Contact Placement Cell</h1></div>
+
+        <div class="alert alert-success" th:if="${param.sent}">Your message has been sent to the Placement Cell.</div>
+
+        <div class="card">
+            <form method="post" th:action="@{/student/message}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" name="name" th:value="${student.fullName}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Department</label>
+                        <input type="text" name="department" th:value="${student.department}" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Register Number</label>
+                        <input type="text" name="registerNumber" th:value="${student.registerNumber}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Year</label>
+                        <input type="text" name="year" th:value="${student.year}" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="description" placeholder="Type your question or request here..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send message</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Directory | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: officerSidebar('students')}"></div>
+
+    <div class="main">
+        <div class="page-head"><h1>Students Directory</h1></div>
+
+        <div th:if="${#lists.isEmpty(students)}" class="empty-state card">
+            <div class="icon">🎓</div>
+            <p>No students registered yet.</p>
+        </div>
+
+        <div class="card" th:if="${!#lists.isEmpty(students)}" style="padding:0;overflow:hidden;">
+            <table>
+                <thead>
+                <tr>
+                    <th>Name</th><th>Register No.</th><th>Dept</th><th>Year</th><th>CGPA</th><th>Mobile</th><th>Resume</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${students}">
+                    <td th:text="${s.fullName}">Name</td>
+                    <td th:text="${s.registerNumber}">Reg No</td>
+                    <td th:text="${s.department}">Dept</td>
+                    <td th:text="${s.year}">Year</td>
+                    <td th:text="${s.cgpa}">CGPA</td>
+                    <td th:text="${s.mobileNumber}">Mobile</td>
+                    <td>
+                        <a th:if="${s.resumeUrl}" th:href="${s.resumeUrl}" target="_blank" class="btn btn-outline btn-sm">View</a>
+                        <span th:unless="${s.resumeUrl}" class="muted">—</span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

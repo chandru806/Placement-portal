@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: officerSidebar('messages')}"></div>
+
+    <div class="main">
+        <div class="page-head"><h1>Student Messages</h1></div>
+
+        <div th:if="${#lists.isEmpty(messages)}" class="empty-state card">
+            <div class="icon">✉️</div>
+            <p>No messages from students yet.</p>
+        </div>
+
+        <div th:each="m : ${messages}" class="card">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <div>
+                    <strong th:text="${m.name}">Name</strong>
+                    <span class="muted" th:text="' · ' + ${m.department} + ' · ' + ${m.year} + ' · Reg No ' + ${m.registerNumber}">meta</span>
+                </div>
+                <span class="muted" style="font-size:12px;" th:text="${#temporals.format(m.sentDate, 'dd MMM yyyy, hh:mm a')}">Date</span>
+            </div>
+            <p style="margin-top:10px;" th:text="${m.description}">Message</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

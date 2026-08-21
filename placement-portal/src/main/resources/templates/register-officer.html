@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Registration | NSN Placement Portal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+<div class="auth-shell">
+    <div class="auth-card">
+        <div class="brand">
+            <div class="brand-mark">N</div>
+            <div><strong>NSN College</strong><br><small class="muted">Placement Cell</small></div>
+        </div>
+        <h1>Create Placement Officer Account</h1>
+        <p class="muted" style="margin-bottom:20px;">Use this once to set up the Placement Cell's login.</p>
+
+        <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+        <form method="post" th:action="@{/register/officer}" action="/register/officer">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="fullName" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required minlength="6">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Create account</button>
+        </form>
+        <div class="foot">
+            <a th:href="@{/login/officer}" href="/login/officer">Back to login</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Jobs | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: officerSidebar('jobs')}"></div>
+
+    <div class="main">
+        <div class="page-head">
+            <h1>Manage Job Drives</h1>
+            <a href="/officer/jobs/new" class="btn btn-accent">+ Post a Job</a>
+        </div>
+
+        <div class="alert alert-success" th:if="${param.posted}">Job drive published successfully.</div>
+
+        <div th:if="${#lists.isEmpty(jobs)}" class="empty-state card">
+            <div class="icon">📋</div>
+            <p>No jobs posted yet.</p>
+        </div>
+
+        <div th:each="job : ${jobs}" class="card">
+            <div class="job-card">
+                <div>
+                    <h3 style="margin-bottom:2px;" th:text="${job.companyName}">Company</h3>
+                    <div class="muted" th:text="${job.role}">Role</div>
+                    <div class="meta">
+                        <span th:text="'Applicants: ' + ${applicationRepository.countByJob(job)}">0</span>
+                        <span th:if="${job.minCgpa != null}" th:text="'CGPA ≥ ' + ${job.minCgpa}">CGPA</span>
+                        <span th:text="'Posted ' + ${#temporals.format(job.postedDate, 'dd MMM yyyy')}">Date</span>
+                    </div>
+                </div>
+                <a th:href="@{'/officer/jobs/' + ${job.id} + '/applicants'}" class="btn btn-outline btn-sm">View applicants</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

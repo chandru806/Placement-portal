@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Announcement | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: officerSidebar('announcements')}"></div>
+
+    <div class="main" style="max-width:640px;">
+        <div class="page-head"><h1>New Announcement</h1></div>
+
+        <div class="card">
+            <form method="post" th:action="@{/officer/announcements}">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label>Type</label>
+                    <select name="type" required>
+                        <option th:each="t : ${types}" th:value="${t}" th:text="${#strings.replace(t,'_',' ')}"></option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Content</label>
+                    <textarea name="content" placeholder="Write the full announcement here..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Post announcement</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

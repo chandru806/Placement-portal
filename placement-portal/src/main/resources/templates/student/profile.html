@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: studentSidebar('profile')}"></div>
+
+    <div class="main">
+        <div class="page-head"><h1>My Profile</h1></div>
+
+        <div class="alert alert-success" th:if="${param.saved}">Profile updated successfully.</div>
+
+        <div class="card" style="margin-bottom:18px;">
+            <div style="display:flex;gap:18px;align-items:center;">
+                <img class="profile-pic profile-pic-lg" th:src="${student.imageUrl != null ? student.imageUrl : 'https://api.dicebear.com/7.x/initials/svg?seed=' + student.fullName}" alt="Profile photo">
+                <div>
+                    <h2 style="margin-bottom:2px;" th:text="${student.fullName}">Name</h2>
+                    <p class="muted" style="margin:0;" th:text="${student.department + ' · Year ' + student.year + ' · Reg No ' + student.registerNumber}">Dept</p>
+                    <a th:if="${student.resumeUrl}" th:href="${student.resumeUrl}" target="_blank" class="btn btn-outline btn-sm" style="margin-top:10px;">View current resume</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Edit details</h3>
+            <form method="post" th:action="@{/student/profile}" enctype="multipart/form-data">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="fullName" th:value="${student.fullName}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number</label>
+                        <input type="tel" name="mobileNumber" th:value="${student.mobileNumber}">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Roll Number</label>
+                        <input type="text" name="rollNumber" th:value="${student.rollNumber}">
+                    </div>
+                    <div class="form-group">
+                        <label>CGPA</label>
+                        <input type="number" step="0.01" min="0" max="10" name="cgpa" th:value="${student.cgpa}">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Department</label>
+                        <select name="department" required>
+                            <option value="CSE" th:selected="${student.department == 'CSE'}">CSE</option>
+                            <option value="IT" th:selected="${student.department == 'IT'}">IT</option>
+                            <option value="ECE" th:selected="${student.department == 'ECE'}">ECE</option>
+                            <option value="EEE" th:selected="${student.department == 'EEE'}">EEE</option>
+                            <option value="MECH" th:selected="${student.department == 'MECH'}">MECH</option>
+                            <option value="CIVIL" th:selected="${student.department == 'CIVIL'}">CIVIL</option>
+                            <option value="AI &amp; DS" th:selected="${student.department == 'AI &amp; DS'}">AI &amp; DS</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Year</label>
+                        <select name="year" required>
+                            <option value="I" th:selected="${student.year == 'I'}">I</option>
+                            <option value="II" th:selected="${student.year == 'II'}">II</option>
+                            <option value="III" th:selected="${student.year == 'III'}">III</option>
+                            <option value="IV" th:selected="${student.year == 'IV'}">IV</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Skills <span class="hint">(comma separated)</span></label>
+                    <input type="text" name="skills" th:value="${student.skills}" placeholder="Java, Spring Boot, SQL, React">
+                </div>
+                <div class="form-group">
+                    <label>About Yourself</label>
+                    <textarea name="aboutYourself" th:text="${student.aboutYourself}"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Profile Photo</label>
+                        <input type="file" name="imageFile" accept="image/*">
+                    </div>
+                    <div class="form-group">
+                        <label>Resume <span class="hint">(PDF)</span></label>
+                        <input type="file" name="resumeFile" accept="application/pdf">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save changes</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

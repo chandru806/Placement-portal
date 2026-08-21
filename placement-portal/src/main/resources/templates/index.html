@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSN College Placement Portal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+
+<header class="public-header">
+    <div class="brand">
+        <div class="brand-mark">N</div>
+        <div class="brand-text"><strong>NSN College of Engineering &amp; Technology</strong><span>Placement Cell</span></div>
+    </div>
+    <nav>
+        <a href="/login/student">Student Login</a>
+        <a href="/login/officer">Officer Login</a>
+        <a href="/register/student" class="btn-ghost">Register</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="eyebrow">Anna University Affiliated &middot; AICTE Approved</div>
+    <h1>Where NSN students meet their first career opportunity</h1>
+    <p>One portal for job postings, applications, test tracking, resumes and placement announcements &mdash; built for the NSN College Placement Cell.</p>
+    <div class="cta-row">
+        <a href="/register/student" class="btn btn-accent">Register as Student</a>
+        <a href="/login/officer" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)">Placement Officer Login</a>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Everything the placement journey needs</h2>
+    <p class="sub">Two focused workspaces &mdash; one for the Placement Cell, one for students.</p>
+    <div class="grid cols-3">
+        <div class="feature-card">
+            <div class="icon">01</div>
+            <h3>Post &amp; Apply</h3>
+            <p>Officers publish company drives with eligibility criteria; students apply in one click if they qualify.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">02</div>
+            <h3>Track Every Stage</h3>
+            <p>From applied to test attended to selected &mdash; the Placement Cell tracks every candidate's status.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">03</div>
+            <h3>Stay Informed</h3>
+            <p>MoUs, government orders and placement news reach every student the moment they're posted.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="public-footer">
+    &copy; NSN College of Engineering and Technology &mdash; Placement Cell Portal
+</footer>
+
+</body>
+</html>

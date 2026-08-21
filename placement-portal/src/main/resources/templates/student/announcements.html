@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: studentSidebar('announcements')}"></div>
+
+    <div class="main">
+        <div class="page-head"><h1>Announcements</h1></div>
+
+        <div th:if="${#lists.isEmpty(announcements)}" class="empty-state card">
+            <div class="icon">📢</div>
+            <p>No announcements posted yet.</p>
+        </div>
+
+        <div th:each="a : ${announcements}" class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+                <h3 style="margin-bottom:4px;" th:text="${a.title}">Title</h3>
+                <span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(a.type.name())}" th:text="${#strings.replace(a.type.name(),'_',' ')}">TYPE</span>
+            </div>
+            <p th:text="${a.content}">Content</p>
+            <div class="muted" style="font-size:12px;" th:text="${#temporals.format(a.postedDate, 'dd MMM yyyy, hh:mm a')}">Date</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

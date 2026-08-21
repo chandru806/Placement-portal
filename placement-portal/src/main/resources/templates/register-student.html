@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | NSN Placement Portal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css">
+</head>
+<body>
+<div class="auth-shell">
+    <div class="auth-card" style="max-width:560px;">
+        <div class="brand">
+            <div class="brand-mark">N</div>
+            <div><strong>NSN College</strong><br><small class="muted">Placement Cell</small></div>
+        </div>
+        <h1>Create your Student Account</h1>
+        <p class="muted" style="margin-bottom:20px;">You can complete your full profile (photo, CGPA, skills, resume) after registering.</p>
+
+        <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+        <form method="post" th:action="@{/register/student}" action="/register/student">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label>Register Number</label>
+                    <input type="text" name="registerNumber" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Roll Number</label>
+                    <input type="text" name="rollNumber">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" name="mobileNumber">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Department</label>
+                    <select name="department" required>
+                        <option value="">Select department</option>
+                        <option>CSE</option><option>IT</option><option>ECE</option>
+                        <option>EEE</option><option>MECH</option><option>CIVIL</option>
+                        <option>AI &amp; DS</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Year</label>
+                    <select name="year" required>
+                        <option value="">Select year</option>
+                        <option>I</option><option>II</option><option>III</option><option>IV</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required minlength="6">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Create account</button>
+        </form>
+        <div class="foot">
+            Already registered? <a th:href="@{/login/student}" href="/login/student">Log in</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

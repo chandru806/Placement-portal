@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: studentSidebar('applications')}"></div>
+
+    <div class="main">
+        <div class="page-head"><h1>My Applications</h1></div>
+
+        <div th:if="${#lists.isEmpty(applications)}" class="empty-state card">
+            <div class="icon">📄</div>
+            <p>You haven't applied to any drives yet.</p>
+            <a href="/student/jobs" class="btn btn-accent btn-sm">Browse job openings</a>
+        </div>
+
+        <div th:each="app : ${applications}" class="card">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+                <div>
+                    <h3 style="margin-bottom:2px;" th:text="${app.job.companyName}">Company</h3>
+                    <div class="muted" th:text="${app.job.role}">Role</div>
+                </div>
+                <span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(app.status.name())}" th:text="${#strings.replace(app.status.name(),'_',' ')}">Status</span>
+            </div>
+
+            <div class="journey">
+                <div class="step done">
+                    <div class="line"></div><div class="dot"></div>
+                    <div class="step-label">Applied</div>
+                </div>
+                <div class="step" th:classappend="${app.status.name() == 'TEST_SCHEDULED' or app.status.name() == 'ATTENDED_TEST' or app.status.name() == 'SELECTED' or app.status.name() == 'REJECTED'} ? 'done' : ''">
+                    <div class="line"></div><div class="dot"></div>
+                    <div class="step-label">Test Scheduled</div>
+                </div>
+                <div class="step" th:classappend="${app.status.name() == 'ATTENDED_TEST' or app.status.name() == 'SELECTED' or app.status.name() == 'REJECTED'} ? 'done' : ''">
+                    <div class="line"></div><div class="dot"></div>
+                    <div class="step-label">Test Attended</div>
+                </div>
+                <div class="step" th:classappend="${app.status.name() == 'SELECTED' or app.status.name() == 'REJECTED'} ? 'done' : ''">
+                    <div class="line"></div><div class="dot"></div>
+                    <div class="step-label" th:text="${app.status.name() == 'REJECTED'} ? 'Result: Not Selected' : 'Result'">Result</div>
+                </div>
+            </div>
+            <div class="muted" style="font-size:12px;margin-top:6px;" th:text="'Applied on ' + ${#temporals.format(app.appliedDate, 'dd MMM yyyy')}">Date</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

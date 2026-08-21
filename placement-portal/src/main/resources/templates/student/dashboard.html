@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: studentSidebar('dashboard')}"></div>
+
+    <div class="main">
+        <div class="page-head">
+            <h1>Welcome back, <span th:text="${student.fullName}">Student</span></h1>
+        </div>
+
+        <div class="grid cols-3" style="margin-bottom:24px;">
+            <div class="stat accent">
+                <div class="num" th:text="${jobCount}">0</div>
+                <div class="label">Open Job Drives</div>
+            </div>
+            <div class="stat">
+                <div class="num" th:text="${myApplicationCount}">0</div>
+                <div class="label">My Applications</div>
+            </div>
+            <div class="stat">
+                <div class="num" th:text="${student.cgpa != null ? student.cgpa : '—'}">—</div>
+                <div class="label">My CGPA</div>
+            </div>
+        </div>
+
+        <div class="grid cols-2">
+            <div class="card">
+                <h3>Quick actions</h3>
+                <p class="muted">Keep your profile sharp so you don't miss eligible drives.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+                    <a href="/student/jobs" class="btn btn-accent btn-sm">View job openings</a>
+                    <a href="/student/profile" class="btn btn-outline btn-sm">Complete profile</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Recent announcements</h3>
+                <div th:if="${#lists.isEmpty(announcements)}" class="empty-state" style="padding:20px;">
+                    <p>No announcements yet.</p>
+                </div>
+                <div th:each="a : ${announcements}" style="padding:10px 0;border-bottom:1px solid var(--border);">
+                    <span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(a.type.name())}" th:text="${a.type}">TYPE</span>
+                    <div style="font-weight:600;margin-top:6px;" th:text="${a.title}">Title</div>
+                </div>
+                <a href="/student/announcements" class="btn btn-outline btn-sm" style="margin-top:10px;">View all</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

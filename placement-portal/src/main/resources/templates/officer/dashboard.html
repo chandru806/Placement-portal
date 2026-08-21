@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Officer Dashboard | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: officerSidebar('dashboard')}"></div>
+
+    <div class="main">
+        <div class="page-head">
+            <h1>Welcome, <span th:text="${officer.fullName}">Officer</span></h1>
+            <a href="/officer/jobs/new" class="btn btn-accent">+ Post a Job</a>
+        </div>
+
+        <div class="grid cols-4" style="margin-bottom:24px;">
+            <div class="stat accent"><div class="num" th:text="${studentCount}">0</div><div class="label">Registered Students</div></div>
+            <div class="stat"><div class="num" th:text="${jobCount}">0</div><div class="label">Job Drives Posted</div></div>
+            <div class="stat"><div class="num" th:text="${applicationCount}">0</div><div class="label">Total Applications</div></div>
+            <div class="stat"><div class="num" th:text="${unreadMessages}">0</div><div class="label">Unread Messages</div></div>
+        </div>
+
+        <div class="grid cols-2">
+            <div class="card">
+                <h3>Recent job drives</h3>
+                <div th:if="${#lists.isEmpty(recentJobs)}" class="empty-state" style="padding:16px;"><p>No jobs posted yet.</p></div>
+                <div th:each="j : ${recentJobs}" style="padding:10px 0;border-bottom:1px solid var(--border);">
+                    <strong th:text="${j.companyName}">Company</strong> — <span class="muted" th:text="${j.role}">Role</span>
+                </div>
+                <a href="/officer/jobs" class="btn btn-outline btn-sm" style="margin-top:10px;">Manage jobs</a>
+            </div>
+            <div class="card">
+                <h3>Recent messages</h3>
+                <div th:if="${#lists.isEmpty(recentMessages)}" class="empty-state" style="padding:16px;"><p>No messages yet.</p></div>
+                <div th:each="m : ${recentMessages}" style="padding:10px 0;border-bottom:1px solid var(--border);">
+                    <strong th:text="${m.name}">Name</strong> — <span class="muted" th:text="${m.department}">Dept</span>
+                </div>
+                <a href="/officer/messages" class="btn btn-outline btn-sm" style="margin-top:10px;">View all messages</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

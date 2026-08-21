@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: officerSidebar('post-job')}"></div>
+
+    <div class="main" style="max-width:720px;">
+        <div class="page-head"><h1>Post a Job Drive</h1></div>
+
+        <div class="card">
+            <form method="post" th:action="@{/officer/jobs}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Company Name</label>
+                        <input type="text" name="companyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role / Position</label>
+                        <input type="text" name="role" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Job Link <span class="hint">(optional — company's official posting)</span></label>
+                    <input type="url" name="jobLink" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Important Information / Description</label>
+                    <textarea name="description" placeholder="Package, job description, selection process, important instructions for students..." required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Eligible Departments <span class="hint">(comma separated, or leave blank for ALL)</span></label>
+                        <input type="text" name="eligibleDepartments" placeholder="CSE, IT, ECE">
+                    </div>
+                    <div class="form-group">
+                        <label>Eligible Years <span class="hint">(comma separated, or leave blank for ALL)</span></label>
+                        <input type="text" name="eligibleYears" placeholder="III, IV">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Minimum CGPA</label>
+                        <input type="number" step="0.01" min="0" max="10" name="minCgpa" placeholder="7.0">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Date to Apply</label>
+                        <input type="date" name="lastDateToApply">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Publish job drive</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="studentSidebar(active)" class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">N</div>
+    <div class="brand-text"><strong>NSN College</strong><span>Placement Cell</span></div>
+  </div>
+  <div class="who">
+    <div class="name" th:text="${session.studentName}">Student</div>
+    <div class="role">Student</div>
+  </div>
+  <nav>
+    <a href="/student/dashboard" th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+    <a href="/student/profile" th:classappend="${active == 'profile'} ? 'active'">My Profile</a>
+    <a href="/student/jobs" th:classappend="${active == 'jobs'} ? 'active'">Job Openings</a>
+    <a href="/student/applications" th:classappend="${active == 'applications'} ? 'active'">My Applications</a>
+    <a href="/student/companies" th:classappend="${active == 'companies'} ? 'active'">Explore Companies</a>
+    <a href="/student/projects" th:classappend="${active == 'projects'} ? 'active'">My Projects</a>
+    <a href="/student/announcements" th:classappend="${active == 'announcements'} ? 'active'">Announcements</a>
+    <a href="/student/message" th:classappend="${active == 'message'} ? 'active'">Contact Placement Cell</a>
+  </nav>
+  <div class="logout"><a href="/logout">Log out</a></div>
+</div>
+
+<div th:fragment="officerSidebar(active)" class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">N</div>
+    <div class="brand-text"><strong>NSN College</strong><span>Placement Cell</span></div>
+  </div>
+  <div class="who">
+    <div class="name" th:text="${session.officerName}">Officer</div>
+    <div class="role">Placement Officer</div>
+  </div>
+  <nav>
+    <a href="/officer/dashboard" th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+    <a href="/officer/jobs/new" th:classappend="${active == 'post-job'} ? 'active'">Post a Job</a>
+    <a href="/officer/jobs" th:classappend="${active == 'jobs'} ? 'active'">Manage Jobs</a>
+    <a href="/officer/students" th:classappend="${active == 'students'} ? 'active'">Students Directory</a>
+    <a href="/officer/messages" th:classappend="${active == 'messages'} ? 'active'">Messages</a>
+    <a href="/officer/announcements" th:classappend="${active == 'announcements'} ? 'active'">Announcements</a>
+  </nav>
+  <div class="logout"><a href="/logout">Log out</a></div>
+</div>
+
+</body>
+</html>

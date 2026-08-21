@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicants | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: officerSidebar('jobs')}"></div>
+
+    <div class="main">
+        <div class="page-head">
+            <h1 th:text="${job.companyName} + ' — ' + ${job.role}">Company — Role</h1>
+            <a href="/officer/jobs" class="btn btn-outline btn-sm">&larr; Back to jobs</a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(applications)}" class="empty-state card">
+            <div class="icon">👥</div>
+            <p>No applications for this drive yet.</p>
+        </div>
+
+        <div class="card" th:if="${!#lists.isEmpty(applications)}" style="padding:0;overflow:hidden;">
+            <table>
+                <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Register No.</th>
+                    <th>Dept / Year</th>
+                    <th>CGPA</th>
+                    <th>Applied On</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="app : ${applications}">
+                    <td th:text="${app.student.fullName}">Name</td>
+                    <td th:text="${app.student.registerNumber}">Reg No</td>
+                    <td th:text="${app.student.department + ' / ' + app.student.year}">Dept/Year</td>
+                    <td th:text="${app.student.cgpa}">CGPA</td>
+                    <td th:text="${#temporals.format(app.appliedDate, 'dd MMM yyyy')}">Date</td>
+                    <td><span class="badge" th:classappend="'badge-' + ${#strings.toLowerCase(app.status.name())}" th:text="${#strings.replace(app.status.name(),'_',' ')}">Status</span></td>
+                    <td>
+                        <form method="post" th:action="@{'/officer/applications/' + ${app.id} + '/status'}" style="display:flex;gap:6px;">
+                            <select name="status" style="padding:6px 8px;font-size:12px;">
+                                <option th:each="s : ${statuses}" th:value="${s}" th:text="${#strings.replace(s.name(),'_',' ')}" th:selected="${s == app.status}"></option>
+                            </select>
+                            <button type="submit" class="btn btn-outline btn-sm">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

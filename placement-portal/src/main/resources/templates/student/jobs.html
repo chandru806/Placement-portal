@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Openings | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: studentSidebar('jobs')}"></div>
+
+    <div class="main">
+        <div class="page-head">
+            <h1 th:if="${selectedCompany == null or selectedCompany.isBlank()}">Job Openings</h1>
+            <h1 th:if="${selectedCompany != null and !selectedCompany.isBlank()}"
+                th:text="${'Job Openings at ' + selectedCompany}">Job Openings at Company</h1>
+        </div>
+
+        <div class="alert alert-info" th:if="${selectedCompany != null and !selectedCompany.isBlank()}">
+            Showing openings for <strong th:text="${selectedCompany}">Company</strong> only.
+            <a th:href="@{/student/jobs}">View all openings</a>
+        </div>
+
+        <div class="alert alert-success" th:if="${param.applied}">Application submitted successfully!</div>
+        <div class="alert alert-info" th:if="${param.already}">You've already applied to this drive.</div>
+        <div class="alert alert-error" th:if="${param.notEligible}">You don't meet the eligibility criteria for this drive.</div>
+
+        <div th:if="${#lists.isEmpty(jobs)}" class="empty-state card">
+            <div class="icon">📋</div>
+            <p th:if="${selectedCompany == null or selectedCompany.isBlank()}">No job drives have been posted yet. Check back soon!</p>
+            <p th:if="${selectedCompany != null and !selectedCompany.isBlank()}">
+                No open drives for <strong th:text="${selectedCompany}">Company</strong> right now.
+                <a th:href="@{/student/jobs}">View all openings</a>
+            </p>
+        </div>
+
+        <div th:each="job : ${jobs}" class="card">
+            <div class="job-card">
+                <div>
+                    <h3 style="margin-bottom:2px;" th:text="${job.companyName}">Company</h3>
+                    <div class="muted" th:text="${job.role}">Role</div>
+                    <div class="meta">
+                        <span th:if="${job.minCgpa != null}" th:text="'CGPA ≥ ' + ${job.minCgpa}">CGPA</span>
+                        <span th:text="'Dept: ' + ${job.eligibleDepartments != null and !job.eligibleDepartments.isEmpty() ? job.eligibleDepartments : 'ALL'}">Dept</span>
+                        <span th:text="'Year: ' + ${job.eligibleYears != null and !job.eligibleYears.isEmpty() ? job.eligibleYears : 'ALL'}">Year</span>
+                        <span th:if="${job.lastDateToApply != null}" th:text="'Apply by ' + ${job.lastDateToApply}">Deadline</span>
+                    </div>
+                    <p style="margin-top:12px;max-width:640px;" th:text="${job.description}">Description</p>
+                    <a th:if="${job.jobLink != null and !job.jobLink.isEmpty()}" th:href="${job.jobLink}" target="_blank" class="muted">Company job link &rarr;</a>
+                </div>
+                <div>
+                    <form th:if="${!appliedJobIds.contains(job.id)}" method="post" th:action="@{'/student/jobs/' + ${job.id} + '/apply'}">
+                        <button type="submit" class="btn btn-accent">Apply now</button>
+                    </form>
+                    <span th:if="${appliedJobIds.contains(job.id)}" class="badge badge-applied">Applied</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

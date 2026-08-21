@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects | NSN Placement Portal</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/nav :: studentSidebar('projects')}"></div>
+
+    <div class="main">
+        <div class="page-head"><h1>My Projects</h1></div>
+
+        <div class="card" style="margin-bottom:18px;">
+            <h3>Add a project</h3>
+            <form method="post" th:action="@{/student/projects}">
+                <div class="form-group">
+                    <label>Project Name</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>About the project</label>
+                    <textarea name="about" placeholder="What it does, tech stack used, your role..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Add project</button>
+            </form>
+        </div>
+
+        <div th:if="${#lists.isEmpty(projects)}" class="empty-state card">
+            <div class="icon">💼</div>
+            <p>No projects added yet. Showcase your work to placement recruiters!</p>
+        </div>
+
+        <div th:each="p : ${projects}" class="card">
+            <h3 th:text="${p.name}">Project name</h3>
+            <p th:text="${p.about}">About</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
